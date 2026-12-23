@@ -55,11 +55,11 @@ h1{font-family:Georgia,serif;font-size:30px;font-weight:700;color:#2C2C2A;margin
     <div class="form-grid">
       <div>
         <label>Student ID</label>
-        <input type="text" id="studentIdInput" placeholder="e.g. BMS26001" autocomplete="off">
+        <input type="text" id="studentIdInput" placeholder="e.g. BMS26001" autocomplete="off" autocapitalize="characters">
       </div>
       <div>
         <label>Activation code</label>
-        <input type="text" id="activationCodeInput" placeholder="e.g. F7K3P2" autocomplete="off">
+        <input type="text" id="activationCodeInput" placeholder="e.g. F7K3P2" autocomplete="off" autocapitalize="characters">
       </div>
     </div>
     <button class="btn-primary" onclick="verifyCode()" id="verifyBtn">Continue</button>
@@ -190,9 +190,12 @@ const SUPABASE_URL = 'https://ndlcfgkhxjoancdvmgmr.supabase.co';
 let verifiedStudentId = null;
 let verifiedActivationCode = null;
 
+// IDs and codes are always capitals with no spaces, so accept them however a parent types them.
+function cleanCode(v){ return v.replace(/\s+/g, '').toUpperCase(); }
+
 async function verifyCode(){
-  const studentId = document.getElementById('studentIdInput').value.trim();
-  const activationCode = document.getElementById('activationCodeInput').value.trim();
+  const studentId = cleanCode(document.getElementById('studentIdInput').value);
+  const activationCode = cleanCode(document.getElementById('activationCodeInput').value);
   const errEl = document.getElementById('verifyError');
   const btn = document.getElementById('verifyBtn');
   errEl.textContent = '';
