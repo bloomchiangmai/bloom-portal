@@ -1,6 +1,6 @@
 // Parents' portal: school news (Ronnie, 24 Dec 2026).
 // The database only returns posts for everyone and for this family's own groups. Opening a post marks it as read.
-// Loaded by dashboard.html (classic script, uses sb and window._currentFamilyId). Views: home card, #news, #news/<id>.
+// Loaded by dashboard.html after views.js (classic script, uses sb and window._currentFamilyId). Views: home card, #news, #news/<id>.
 let portalNews = [], portalNewsRead = new Set(), portalNewsFailed = false;
 
 const newsEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +30,6 @@ async function loadPortalNews(){
   portalNewsFailed = !!(posts.error || reads.error);
   portalNews = posts.data || [];
   portalNewsRead = new Set((reads.data || []).map(r => r.news_id));
-  showNewsView();
 }
 
 function newsItem(p){
@@ -80,14 +79,10 @@ async function markNewsRead(p){
   if(error){ portalNewsRead.delete(p.id); console.log('news read not saved', error.message); }
 }
 
-function showNewsView(){
-  if(!window._currentFamilyId) return;
-  const m = location.hash.match(/^#news(?:\/([0-9a-f-]{36}))?$/);
-  const post = m && m[1] ? portalNews.find(p => p.id === m[1]) : null;
-  document.getElementById('content').style.display = m ? 'none' : 'block';
-  document.getElementById('newsPage').style.display = m ? 'block' : 'none';
-  if(!m) return renderNewsHome();
-  if(post){ renderNewsPost(post); markNewsRead(post); } else renderNewsList();
-  window.scrollTo(0, 0);
-}
-window.addEventListener('hashchange', showNewsView);
+addPortalView({
+  page: 'newsPage', pattern: /^#news(?:\/([0-9a-f-]{36}))?$/, home: renderNewsHome,
+  show(m){
+    const post = m[1] ? portalNews.find(p => p.id === m[1]) : null;
+    if(post){ renderNewsPost(post); markNewsRead(post); } else renderNewsList();
+  }
+});
