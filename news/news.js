@@ -14,7 +14,7 @@ function newsDay(iso){
   const gap = Math.round((day(new Date()) - day(d)) / 864e5);
   return gap === 0 ? 'Today' : gap === 1 ? 'Yesterday' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
-const newsMeta = p => `${newsEsc(p.groups ? p.groups.join(', ') : 'Everyone')} · ${newsDay(p.created_at)}`;
+const newsMeta = p => `${newsEsc(p.is_test ? 'Test family only' : p.groups ? p.groups.join(', ') : 'Everyone')} · ${newsDay(p.created_at)}`;
 const newsUnread = p => !portalNewsRead.has(p.id);
 // Unread urgent posts first, then the ones kept at the top, then newest.
 function newsOrder(a, b){
@@ -24,7 +24,7 @@ function newsOrder(a, b){
 
 async function loadPortalNews(){
   const [posts, reads] = await Promise.all([
-    sb.from('school_news').select('id, title, body, groups, pinned, urgent, attachment_url, attachment_name, created_at').is('deleted_at', null).order('created_at', { ascending: false }).limit(100),
+    sb.from('school_news').select('id, title, body, groups, is_test, pinned, urgent, attachment_url, attachment_name, created_at').is('deleted_at', null).order('created_at', { ascending: false }).limit(100),
     sb.from('school_news_reads').select('news_id').eq('family_id', window._currentFamilyId)
   ]);
   portalNewsFailed = !!(posts.error || reads.error);
