@@ -10,7 +10,8 @@ let absenceForm = null; // { id, kids, when, start, end, reason }
 const schoolDay = (add = 0) => new Date(Date.now() + add * 864e5).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
 const absenceEnd = a => a.date_end || a.date_start;
 function absenceDays(a){
-  const f = (d, o) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', ...o });
+  // The year shows only when it is not this year.
+  const f = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', ...(d.slice(0, 4) === schoolDay().slice(0, 4) ? {} : { year: 'numeric' }) });
   if(absenceEnd(a) !== a.date_start) return `${f(a.date_start)} to ${f(absenceEnd(a))}`;
   return a.date_start === schoolDay() ? 'Today' : a.date_start === schoolDay(1) ? 'Tomorrow' : f(a.date_start);
 }
@@ -116,7 +117,7 @@ async function sendAbsence(){
 async function cancelAbsence(id, btn){
   if(!btn.dataset.sure){
     btn.dataset.sure = '1'; btn.textContent = 'Yes, cancel it';
-    setTimeout(() => { if(btn.isConnected){ delete btn.dataset.sure; btn.textContent = 'Cancel'; } }, 5000);
+    setTimeout(() => { if(btn.isConnected){ delete btn.dataset.sure; btn.textContent = 'Cancel'; } }, 10000);
     return;
   }
   btn.disabled = true;
