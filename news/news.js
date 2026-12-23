@@ -45,8 +45,8 @@ function renderNewsHome(){
   const list = [...portalNews].sort(newsOrder);
   const urgent = list.filter(p => p.urgent && newsUnread(p));
   const rest = list.filter(p => !urgent.includes(p)).slice(0, 3);
-  box.innerHTML = urgent.map(p => `<a class="news-alert" href="#news/${p.id}"><span class="news-alert-label">Urgent</span><span class="news-alert-title">${newsEsc(p.title)}</span><span class="news-alert-go">Read it</span></a>`).join('')
-    + `<div class="card"><div class="news-head"><h2>School news</h2>${list.length > rest.length ? '<a class="news-link" href="#news">See all</a>' : ''}</div>${rest.map(newsItem).join('') || `<p class="news-meta">${urgent.length ? 'No other news right now.' : 'No news yet.'}</p>`}</div>`;
+  document.getElementById('newsUrgent').innerHTML = urgent.map(p => `<a class="news-alert" href="#news/${p.id}"><span class="news-alert-label">Urgent</span><span class="news-alert-title">${newsEsc(p.title)}</span><span class="news-alert-go">Read it</span></a>`).join('');
+  box.innerHTML = `<div class="card"><div class="news-head"><h2>School news</h2>${list.length > rest.length ? '<a class="news-link" href="#news">See all</a>' : ''}</div>${rest.map(newsItem).join('') || `<p class="news-meta">${urgent.length ? 'No other news right now.' : 'No news yet.'}</p>`}</div>`;
 }
 
 function renderNewsList(){

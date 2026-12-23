@@ -1,0 +1,17 @@
+/* Parents' portal: school policies (24 Dec 2026). List rows, tags and buttons come from news.css and absences.css. */
+.pol-alert{display:flex;flex-direction:column;gap:7px;background:#ECEAFB;border-radius:12px;padding:18px 20px;margin-bottom:16px;color:#2F2970;text-decoration:none;}
+.pol-todo{background:#FDF1D6;color:#6E4F10;white-space:nowrap;}
+.pol-done{background:#EFEBE3;color:#4B4740;white-space:nowrap;}
+#policyPage h1{margin:10px 0 6px;overflow-wrap:anywhere;}
+#policyPage .news-list{margin-top:18px;}
+.pol-version{margin-bottom:18px;}
+#policyPage .abs-ok,#policyPage .pol-form{margin-top:22px;}
+.pol-form{display:flex;flex-direction:column;gap:16px;}
+.pol-tick{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;font-weight:400;color:#2C2C2A;text-transform:none;letter-spacing:0;cursor:pointer;margin:0;}
+.pol-tick input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#534AB7;}
+.pol-form input[type=text]{width:100%;min-height:46px;padding:10px 12px;border:1px solid #E8E3D8;border-radius:8px;background:#fff;font:inherit;font-size:16px;color:#2C2C2A;}
+.pol-form .abs-btn{margin-top:0;}
+#polErr:empty{display:none;}
+.pol-form .error-msg{margin-top:0;}
+@media (max-width:640px){#policyPage .pol-form{padding:20px 16px;}}
+.pol-kid + .pol-kid{margin-top:20px;}
