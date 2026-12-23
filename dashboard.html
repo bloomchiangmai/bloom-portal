@@ -57,6 +57,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
   .form-grid{grid-template-columns:1fr;}
 }
 </style>
+<link rel="stylesheet" href="news/news.css?v=202612240140">
 </head>
 <body>
 
@@ -82,10 +83,14 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
     <button class="btn-primary-small" id="forceBtn" onclick="submitForcedPassword()">Save new password</button>
   </div>
 
+  <div id="newsPage" style="display:none;"></div>
+
   <div id="content" style="display:none;">
     <div class="eyebrow">Parent Portal</div>
     <h1>Welcome, <span id="familyName"></span></h1>
     <p class="sub">Here's what's on file for your family.</p>
+
+    <div id="newsHome"></div>
 
     <div class="card">
       <h2>Your children</h2>
@@ -237,6 +242,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
   <p style="text-align:center;font-size:12px;color:#888780;">© 2026 Bloom Chiangmai Learning Hub. All rights reserved.</p>
 </footer>
 
+<script src="news/news.js?v=202612240140"></script>
 <script>
 const SUPABASE_URL = 'https://ndlcfgkhxjoancdvmgmr.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kbGNmZ2toeGpvYW5jZHZtZ21yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDYwODUsImV4cCI6MjA5Nzk4MjA4NX0.q0F6_ej0CTneazs6ey7mR3HOsGpqrU0BLe8Y-JHatu8';
@@ -467,6 +473,7 @@ async function loadDashboard(){
 
   document.getElementById('loading').style.display = 'none';
   document.getElementById('content').style.display = 'block';
+  loadPortalNews();
 }
 
 async function saveContactInfo(){

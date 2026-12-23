@@ -1,0 +1,26 @@
+/* Parents' portal: school news (24 Dec 2026). */
+.news-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.news-link{display:inline-block;padding:8px 0;font-size:14px;font-weight:600;color:#534AB7;}
+#newsPage h1{margin:10px 0 18px;overflow-wrap:anywhere;}
+.news-list{display:flex;flex-direction:column;}
+.news-item{display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid #E8E3D8;border-radius:10px;padding:14px 16px;margin-bottom:10px;text-decoration:none;color:#2C2C2A;}
+.news-item:hover,.news-file:hover{border-color:#534AB7;}
+.news-item:last-child{margin-bottom:0;}
+.news-line{display:flex;gap:10px;align-items:baseline;}
+.news-title{flex:1;min-width:0;font-size:16px;line-height:1.35;overflow-wrap:anywhere;}
+.is-new .news-title{font-weight:700;}
+.news-new{font-size:12px;font-weight:700;color:#534AB7;}
+.news-meta{font-size:13px;color:#6B6A64;}
+.news-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.news-tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;}
+.news-urgent{background:#FBE3DC;color:#8F2F17;}
+.news-pin{background:#ECEAFB;color:#443C99;}
+.news-alert{display:flex;flex-direction:column;gap:7px;background:#FBE3DC;border-radius:12px;padding:18px 20px;margin-bottom:16px;color:#6E2411;text-decoration:none;}
+.news-alert-label{font-size:13px;font-weight:700;}
+.news-alert-title{font-size:18px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;}
+.news-alert-go{font-size:14px;font-weight:600;text-decoration:underline;}
+.news-body{font-size:16px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;}
+.news-body a{color:#534AB7;}
+.news-file{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;margin-top:20px;padding:0 16px;background:#fff;border:1px solid #E8E3D8;border-radius:10px;font:inherit;font-size:15px;color:#2C2C2A;text-align:left;cursor:pointer;}
+.news-file span:first-child{min-width:0;overflow-wrap:anywhere;}
+.news-file span:last-child{color:#534AB7;font-weight:600;}
