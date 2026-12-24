@@ -34,7 +34,7 @@ function renderTripHome(){
   const todo = tripAhead().filter(t => tripOpen(t) && !tripDone(t)), ahead = tripAhead(), top = document.getElementById('tripTodo'), box = document.getElementById('tripHome');
   top.innerHTML = todo.map(t => `<a class="trip-alert" href="#trip/${t.trip_id}"><b>${newsEsc(t.title)}</b><span>${newsEsc(tripDay(t.day))}. ${t.asked_again ? 'The details have changed. ' : ''}${t.kind === 'trip' ? `May ${newsEsc(tripNames(t.kids))} go?` : 'Will you come?'} Please answer by ${newsEsc(tripDay(t.answer_by))}.</span><span class="trip-alert-go">Read and answer</span></a>`).join('');
   if(tripsFailed){ box.innerHTML = '<div class="card"><h2>Trips and events</h2><p class="news-meta">We could not load this. Please refresh the page.</p></div>'; return; }
-  box.innerHTML = portalTrips.length ? `<div class="card"><div class="news-head"><h2>Trips and events</h2><a class="news-link" href="#trips">See all</a></div>${ahead.slice(0, 3).map(tripItem).join('') || '<p class="news-meta">Nothing coming up.</p>'}</div>` : '';
+  box.innerHTML = portalTrips.length ? `<div class="card"><div class="news-head"><h2>Trips and events</h2><a class="news-link" href="#trips">See all</a></div>${ahead.slice(0, 3).map(tripItem).join('') || '<p class="news-meta">Nothing coming up.</p>'}</div>` : '<div class="card"><div class="news-head"><h2>Trips and events</h2><a class="news-link" href="#trips">Open</a></div><p class="news-meta">Nothing coming up.</p></div>';
 }
 function renderTripList(){
   const ahead = tripAhead(), before = portalTrips.filter(t => t.day < schoolDay()).reverse();

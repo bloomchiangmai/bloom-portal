@@ -34,7 +34,7 @@ function renderLearnHome(){
   if(learningFailed){ box.innerHTML = '<div class="card"><h2>Learning</h2><p class="news-meta">We could not load this. Please refresh the page.</p></div>'; return; }
   // The newest week of each class the children are in.
   const weeks = [...new Set(L.weeks.map(w => w.class))].map(c => L.weeks.find(w => w.class === c)).slice(0, 3), meets = L.kids.map(learnMeetItem).join('');
-  box.innerHTML = weeks.length || L.reports.length || meets ? `<div class="card"><div class="news-head"><h2>Learning</h2><a class="news-link" href="#learning">See all</a></div>${meets}${weeks.map(learnWeekItem).join('')}</div>` : '';
+  box.innerHTML = weeks.length || L.reports.length || meets ? `<div class="card"><div class="news-head"><h2>Learning</h2><a class="news-link" href="#learning">See all</a></div>${meets}${weeks.map(learnWeekItem).join('')}</div>` : L.kids.length ? '<div class="card"><div class="news-head"><h2>Learning</h2><a class="news-link" href="#learning">Open</a></div><p class="news-meta">Weekly updates and term reports will show here.</p></div>' : '';
 }
 const learnShow = html => { document.getElementById('learnPage').innerHTML = html; };
 function renderLearnList(){
