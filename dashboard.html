@@ -62,6 +62,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
 <link rel="stylesheet" href="policies/policies.css?v=202612240340">
 <link rel="stylesheet" href="trips/trips.css?v=202612242030">
 <link rel="stylesheet" href="learning/learning.css?v=202612242130">
+<link rel="stylesheet" href="fees/fees.css?v=202612250230">
 </head>
 <body>
 
@@ -92,6 +93,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
   <div id="policyPage" style="display:none;"></div>
   <div id="tripPage" style="display:none;"></div>
   <div id="learnPage" style="display:none;"></div>
+  <div id="feePage" style="display:none;"></div>
 
   <div id="content" style="display:none;">
     <div class="eyebrow">Parent Portal</div>
@@ -106,6 +108,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
     <div id="learnHome"></div>
     <div id="tripHome"></div>
     <div id="absenceHome"></div>
+    <div id="feeHome"></div>
     <div id="policyHome"></div>
 
     <div class="card">
@@ -264,6 +267,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
 <script src="policies/policies.js?v=202612240340"></script>
 <script src="trips/trips.js?v=202612250200"></script>
 <script src="learning/learning.js?v=202612250200"></script>
+<script src="fees/fees.js?v=202612250230"></script>
 <script>
 const SUPABASE_URL = 'https://ndlcfgkhxjoancdvmgmr.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kbGNmZ2toeGpvYW5jZHZtZ21yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDYwODUsImV4cCI6MjA5Nzk4MjA4NX0.q0F6_ej0CTneazs6ey7mR3HOsGpqrU0BLe8Y-JHatu8';
@@ -495,7 +499,7 @@ async function loadDashboard(){
 
   document.getElementById('loading').style.display = 'none';
   document.getElementById('content').style.display = 'block';
-  await Promise.all([loadPortalNews(), loadPortalAbsences(), loadPortalPolicies(), loadPortalTrips(), loadPortalLearning()]);
+  await Promise.all([loadPortalNews(), loadPortalAbsences(), loadPortalPolicies(), loadPortalTrips(), loadPortalLearning(), loadPortalFees()]);
   portalReady = true;
   showPortalView();
 }
