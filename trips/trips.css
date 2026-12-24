@@ -1,0 +1,35 @@
+/* Parents' portal: trips and events (24 Dec 2026). Buttons and small text come from news.css and absences.css. */
+.trip-alert{display:block;background:#534AB7;color:#fff;border-radius:18px;padding:20px 22px;margin-bottom:16px;text-decoration:none;}
+.trip-alert b{display:block;font-family:Georgia,serif;font-size:21px;line-height:1.3;overflow-wrap:anywhere;}
+.trip-alert span{display:block;font-size:15px;line-height:1.55;margin-top:6px;overflow-wrap:anywhere;}
+.trip-alert .trip-alert-go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:12px;background:#fff;color:#534AB7;font-weight:600;}
+.trip-item{display:grid;grid-template-columns:56px minmax(0,1fr) 12px;gap:14px;align-items:center;background:#fff;border:1px solid #E8E3D8;border-radius:14px;padding:12px 16px 12px 12px;margin-bottom:10px;color:#2C2C2A;text-decoration:none;}
+.trip-item:hover{border-color:#534AB7;}
+.trip-date{width:56px;height:60px;border-radius:12px;background:#F5F1E9;display:grid;place-content:center;text-align:center;}
+.trip-date b{font-family:Georgia,serif;font-size:21px;line-height:1.1;color:#534AB7;}
+.trip-date span{font-size:12px;color:#5F5E5A;}
+.trip-text{min-width:0;overflow-wrap:anywhere;font-size:16px;line-height:1.4;}
+.trip-text .news-meta,.trip-word{display:block;margin-top:2px;}
+.trip-word{font-size:14px;color:#0D5A41;font-weight:600;}
+.trip-word.is-todo{color:#A23F1C;}
+.trip-word.is-late{color:#6B6A64;}
+#tripPage .news-link,#tripHome .news-link{text-decoration:none;}
+.is-off strong{color:#6B6A64;}
+.trip-go{font-size:20px;color:#534AB7;}
+#tripPage h1{margin:10px 0 16px;overflow-wrap:anywhere;}
+.trip-facts{background:#F7F3EC;border:1px solid #E8E3D8;border-radius:16px;padding:10px 20px;margin:16px 0 18px;}
+.trip-row{display:flex;justify-content:space-between;gap:18px;padding:8px 0;font-size:16px;line-height:1.5;}
+.trip-row span:first-child{color:#5F5E5A;flex:none;}
+.trip-row span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere;}
+.trip-off{background:#FDF1D6;color:#6E4F10;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.5;margin-bottom:12px;}
+.trip-form{margin-top:22px;}
+.trip-ask{margin-bottom:22px;}
+.trip-q{font-size:17px;font-weight:600;margin-bottom:10px;overflow-wrap:anywhere;}
+.trip-yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;}
+.trip-yn button{min-height:56px;border:1px solid #E8E3D8;border-radius:14px;background:#fff;color:#2C2C2A;font:inherit;font-size:16px;font-weight:600;cursor:pointer;}
+.trip-yn .on{background:#534AB7;border-color:#534AB7;color:#fff;}
+.trip-form textarea{display:block;width:100%;padding:12px 14px;border:1px solid #E8E3D8;border-radius:10px;background:#fff;font:inherit;font-size:16px;color:#2C2C2A;resize:vertical;}
+.trip-form .abs-btn{max-width:420px;}
+.trip-form .news-meta{margin-top:10px;}
+#tripErr:empty{display:none;}
+.trip-yn button:focus-visible,.trip-item:focus-visible,.trip-alert:focus-visible{outline:2px solid #534AB7;outline-offset:3px;}

@@ -60,6 +60,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
 <link rel="stylesheet" href="news/news.css?v=202612240340">
 <link rel="stylesheet" href="absences/absences.css?v=202612240340">
 <link rel="stylesheet" href="policies/policies.css?v=202612240340">
+<link rel="stylesheet" href="trips/trips.css?v=202612242030">
 </head>
 <body>
 
@@ -88,6 +89,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
   <div id="newsPage" style="display:none;"></div>
   <div id="absencePage" style="display:none;"></div>
   <div id="policyPage" style="display:none;"></div>
+  <div id="tripPage" style="display:none;"></div>
 
   <div id="content" style="display:none;">
     <div class="eyebrow">Parent Portal</div>
@@ -95,8 +97,10 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
     <p class="sub">Here's what's on file for your family.</p>
 
     <div id="newsUrgent"></div>
+    <div id="tripTodo"></div>
     <div id="policyTodo"></div>
     <div id="newsHome"></div>
+    <div id="tripHome"></div>
     <div id="absenceHome"></div>
     <div id="policyHome"></div>
 
@@ -254,6 +258,7 @@ h1{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#2C2C2A;margin
 <script src="news/news.js?v=202612240340"></script>
 <script src="absences/absences.js?v=202612240340"></script>
 <script src="policies/policies.js?v=202612240340"></script>
+<script src="trips/trips.js?v=202612242030"></script>
 <script>
 const SUPABASE_URL = 'https://ndlcfgkhxjoancdvmgmr.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kbGNmZ2toeGpvYW5jZHZtZ21yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDYwODUsImV4cCI6MjA5Nzk4MjA4NX0.q0F6_ej0CTneazs6ey7mR3HOsGpqrU0BLe8Y-JHatu8';
@@ -485,7 +490,7 @@ async function loadDashboard(){
 
   document.getElementById('loading').style.display = 'none';
   document.getElementById('content').style.display = 'block';
-  await Promise.all([loadPortalNews(), loadPortalAbsences(), loadPortalPolicies()]);
+  await Promise.all([loadPortalNews(), loadPortalAbsences(), loadPortalPolicies(), loadPortalTrips()]);
   portalReady = true;
   showPortalView();
 }
