@@ -5,6 +5,7 @@
 const ABSENCE_REASONS = [['sick', 'Sick or fever'], ['appointment', "Doctor's appointment"], ['travel', 'Family travel'], ['emergency', 'Family emergency'], ['other', 'Other']];
 let portalAbsences = [], absenceKids = [], absencesFailed = false, absenceSent = '';
 let absenceForm = null; // { id, kids, when, start, end, reason }
+let absenceStart = '';
 
 // The school's day, whatever time zone the parent is in.
 const schoolDay = (add = 0) => new Date(Date.now() + add * 864e5).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
@@ -32,7 +33,7 @@ function absenceCard(a){
   const label = (ABSENCE_REASONS.find(r => r[0] === a.reason_type) || [0, a.reason_type])[1];
   const open = !off && a.date_start >= schoolDay();
   return `<div class="abs-card${off ? ' is-off' : ''}">
-    <div class="abs-top"><strong>${newsEsc(kid ? kid.first_name : a.learner_name)}</strong><span class="news-tag ${seen ? 'news-pin' : 'abs-sent'}">${off ? 'Cancelled' : seen ? 'School has seen it' : 'Sent'}</span></div>
+    <div class="abs-top"><strong>${newsEsc(kid ? kid.first_name : a.learner_name)}</strong><span class="news-tag ${seen ? 'news-pin' : 'abs-sent'}">${off ? 'Cancelled' : ['line', 'phone', 'in_person'].includes(a.source) ? 'Added by the school' : seen ? 'School has seen it' : 'Sent'}</span></div>
     <div class="abs-what">${absenceDays(a)}<br>${newsEsc(label)}${a.reason_note ? ': ' + newsEsc(a.reason_note) : ''}</div>
     ${open ? `<div class="abs-acts"><a class="news-link" href="#absence/${a.id}">Change</a><button type="button" class="abs-link" onclick="cancelAbsence('${a.id}', this)">Cancel</button></div>` : ''}
     <p class="error-msg abs-err"></p></div>`;
@@ -105,6 +106,7 @@ async function sendAbsence(){
     if(error) throw error;
     absenceSent = f.id ? '<strong>Changed.</strong> The school will see the new details.' : '<strong>Sent.</strong> You can see here when the school has read it.';
     await loadPortalAbsences();
+    absenceForm = null;
     location.hash = '#absences';
   } catch(e){
     // P0001 = a message written for parents by our own function; anything else is technical.
@@ -128,7 +130,12 @@ async function cancelAbsence(id, btn){
   if(location.hash === '#absences') renderAbsenceList(); else location.hash = '#absences';
 }
 
+// Something chosen or typed that is not sent yet.
+const absenceKey = () => { const v = id => (document.getElementById(id) || {}).value || ''; return JSON.stringify([absenceForm.kids, absenceForm.when, absenceForm.reason, v('absStart'), v('absEnd'), v('absNote').trim()]); };
+const absenceDirty = () => !!absenceForm && !!document.getElementById('absSend') && absenceKey() !== absenceStart;
+window.addEventListener('beforeunload', e => { if(portalView && portalView.page === 'absencePage' && absenceDirty()) e.preventDefault(); });
+
 addPortalView({
-  page: 'absencePage', pattern: /^#absence(s|\/([0-9a-f-]{36}))?$/, home: renderAbsenceHome,
-  show(m){ if(m[1] === 's') renderAbsenceList(); else openAbsenceForm(m[2]); }
+  page: 'absencePage', pattern: /^#absence(s|\/([0-9a-f-]{36}))?$/, home: renderAbsenceHome, dirty: absenceDirty, forget(){ absenceForm = null; },
+  show(m){ if(m[1] === 's'){ absenceForm = null; renderAbsenceList(); } else { openAbsenceForm(m[2]); if(absenceForm) absenceStart = absenceKey(); } }
 });
