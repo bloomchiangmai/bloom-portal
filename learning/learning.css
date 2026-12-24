@@ -1,0 +1,22 @@
+/* Parents' portal: learning (24 Dec 2026). Shares trips.css, news.css and absences.css. */
+.learn-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E8E3D8;border-radius:14px;padding:14px 16px;margin-bottom:10px;color:#2C2C2A;text-decoration:none;}
+.learn-item:hover{border-color:#534AB7;}
+.learn-item:last-child{margin-bottom:0;}
+.learn-text{flex:1;min-width:0;font-size:16px;line-height:1.4;overflow-wrap:anywhere;}
+.learn-text strong,.learn-said{display:block;}
+.learn-said{font-size:15px;line-height:1.5;color:#4B4740;margin-top:3px;}
+#learnPage h1{margin:10px 0 6px;overflow-wrap:anywhere;}
+#learnPage .abs-ok{margin:14px 0;}
+#learnPage .news-link,#learnHome .news-link{text-decoration:none;}
+.learn-kid{background:#534AB7;color:#fff;border-radius:18px;padding:18px 20px;margin-top:16px;font-size:18px;line-height:1.5;overflow-wrap:anywhere;}
+.learn-kid b{display:block;font-size:15px;font-weight:600;}
+.learn-facts{display:flex;gap:10px 34px;flex-wrap:wrap;background:#F7F3EC;border:1px solid #E8E3D8;border-radius:16px;padding:14px 20px;margin-top:16px;font-size:14px;color:#5F5E5A;}
+.learn-facts b{display:block;font-family:Georgia,serif;font-size:22px;color:#2C2C2A;}
+#learnPage .abs-btn{max-width:420px;margin-top:26px;}
+.learn-day{margin:24px 0 8px;}
+.learn-coach{margin-bottom:10px;}
+.learn-times{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px;}
+.learn-quiet{border:0;background:none;padding:12px 0;font:inherit;font-size:15px;font-weight:600;color:#534AB7;cursor:pointer;}
+#learnErr{margin-top:14px;}#learnErr:empty{display:none;}
+.learn-item:focus-visible,.learn-quiet:focus-visible{outline:2px solid #534AB7;outline-offset:3px;}
+@media print{nav,footer,.learn-noprint,.eyebrow{display:none !important;}body{background:#fff;}#learnPage{font-size:12pt;}.learn-facts{border:0;padding:0;background:none;}}
